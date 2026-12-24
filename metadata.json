@@ -1,0 +1,6 @@
+{
+  "name": "Budaun HomeCare",
+  "description": "Home services booking platform for Budaun, Uttar Pradesh with Customer, Partner, and Admin portals backed by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

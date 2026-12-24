@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with role and contact info. Role cannot be self-escalated to ADMIN.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "description": "Google account email" },
+        "mobile": { "type": "string", "description": "10-digit Indian mobile number" },
+        "address": { "type": "string", "description": "Complete Budaun address" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "PARTNER", "ADMIN"], "description": "Active interface role" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"], "description": "Account status managed by Admin" },
+        "preferredLang": { "type": "string", "enum": ["hi", "en"], "description": "Preferred UI language" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "email", "role", "accountStatus", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin UID marker doc.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Top-level service category shown on home screen.",
+      "type": "object",
+      "properties": {
+        "nameHi": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["nameHi", "nameEn", "iconKey", "sortOrder", "active", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Individually bookable and priced home service managed by Admin.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "descriptionHi": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "basePrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "durationLabel": { "type": "string" },
+        "popular": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["categoryId", "titleHi", "titleEn", "descriptionHi", "descriptionEn", "basePrice", "discountPercent", "durationLabel", "popular", "active", "createdAt", "updatedAt"]
+    },
+    "OfferBanner": {
+      "title": "OfferBanner",
+      "description": "Announcements, promotional offers, and coupons.",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "subtitleHi": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "couponCode": { "type": "string" },
+        "discountPercent": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["titleHi", "titleEn", "subtitleHi", "subtitleEn", "couponCode", "discountPercent", "active", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform fee and support configuration.",
+      "type": "object",
+      "properties": {
+        "customerFeePercent": { "type": "number" },
+        "partnerCommissionPercent": { "type": "number" },
+        "supportPhone": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["customerFeePercent", "partnerCommissionPercent", "supportPhone", "supportEmail", "updatedAt"]
+    },
+    "PartnerProfile": {
+      "title": "PartnerProfile",
+      "description": "Service partner registration, KYC metadata, payout info, and approval status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "profilePhotoUri": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "serviceArea": { "type": "string" },
+        "idDocType": { "type": "string" },
+        "idDocNumber": { "type": "string" },
+        "idDocPhotoUri": { "type": "string" },
+        "payoutMethod": { "type": "string", "enum": ["UPI", "BANK"] },
+        "upiOrAccount": { "type": "string" },
+        "ifscCode": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "completedJobs": { "type": "integer" },
+        "totalEarnings": { "type": "number" },
+        "pendingPayout": { "type": "number" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "fullName", "mobile", "address", "categoryId", "experienceYears", "serviceArea", "idDocType", "idDocNumber", "payoutMethod", "upiOrAccount", "approvalStatus", "completedJobs", "totalEarnings", "pendingPayout", "rating", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Complete customer booking record with pricing, status lifecycle, and payment tracking.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "partnerId": { "type": "string" },
+        "partnerName": { "type": "string" },
+        "partnerMobile": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "serviceTitleHi": { "type": "string" },
+        "serviceTitleEn": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "address": { "type": "string" },
+        "area": { "type": "string" },
+        "bookingDate": { "type": "string" },
+        "preferredTime": { "type": "string" },
+        "problemDescription": { "type": "string" },
+        "problemPhotoUri": { "type": "string" },
+        "basePrice": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "customerFeePercent": { "type": "number" },
+        "customerFeeAmount": { "type": "number" },
+        "partnerCommissionPercent": { "type": "number" },
+        "partnerCommissionAmount": { "type": "number" },
+        "finalPrice": { "type": "number" },
+        "partnerNetEarning": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID"] },
+        "paymentReference": { "type": "string" },
+        "settlementStatus": { "type": "string", "enum": ["PENDING", "SETTLED"] },
+        "status": { "type": "string", "enum": ["NEW", "PENDING", "ACCEPTED", "PARTNER_ASSIGNED", "ON_THE_WAY", "WORK_STARTED", "COMPLETED", "CANCELLED"] },
+        "cancelledReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["customerId", "partnerId", "serviceId", "categoryId", "serviceTitleHi", "serviceTitleEn", "customerName", "customerMobile", "address", "area", "bookingDate", "preferredTime", "problemDescription", "basePrice", "discountAmount", "customerFeePercent", "customerFeeAmount", "partnerCommissionPercent", "partnerCommissionAmount", "finalPrice", "partnerNetEarning", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "OpenJob": {
+      "title": "OpenJob",
+      "description": "Non-PII job dispatch summary mirrored from new bookings so approved partners can discover jobs without exposing customer phone/address.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "serviceTitleHi": { "type": "string" },
+        "serviceTitleEn": { "type": "string" },
+        "area": { "type": "string" },
+        "bookingDate": { "type": "string" },
+        "preferredTime": { "type": "string" },
+        "problemSummary": { "type": "string" },
+        "estimatedPayout": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI"] },
+        "status": { "type": "string", "enum": ["OPEN", "ASSIGNED", "CANCELLED"] },
+        "assignedPartnerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["customerId", "categoryId", "serviceTitleHi", "serviceTitleEn", "area", "bookingDate", "preferredTime", "problemSummary", "estimatedPayout", "paymentMethod", "status", "assignedPartnerId", "createdAt", "updatedAt"]
+    },
+    "TcAcceptance": {
+      "title": "TcAcceptance",
+      "description": "Immutable record of explicit Customer or Partner Terms & Conditions acceptance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "PARTNER"] },
+        "tcVersion": { "type": "string" },
+        "customerFeePercentSnapshot": { "type": "number" },
+        "partnerCommissionPercentSnapshot": { "type": "number" },
+        "acceptedAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "userName", "userEmail", "role", "tcVersion", "customerFeePercentSnapshot", "partnerCommissionPercentSnapshot", "acceptedAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Transparent immutable payment and commission transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "partnerId": { "type": "string" },
+        "serviceTitleHi": { "type": "string" },
+        "serviceTitleEn": { "type": "string" },
+        "type": { "type": "string", "enum": ["PAYMENT_RECEIVED", "JOB_COMPLETED_SETTLEMENT", "BOOKING_CANCELLED_NO_COMMISSION"] },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI"] },
+        "reference": { "type": "string" },
+        "grossServiceAmount": { "type": "number" },
+        "applicableCustomerCharge": { "type": "number" },
+        "customerPaidTotal": { "type": "number" },
+        "partnerDeduction": { "type": "number" },
+        "partnerNetEarning": { "type": "number" },
+        "settlementStatus": { "type": "string", "enum": ["PENDING", "SETTLED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["bookingId", "customerId", "partnerId", "serviceTitleHi", "serviceTitleEn", "type", "paymentMethod", "reference", "grossServiceAmount", "applicableCustomerCharge", "customerPaidTotal", "partnerDeduction", "partnerNetEarning", "note", "createdAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "Real-time booking and payment notification scoped to recipient user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "bodyHi": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "bookingId", "titleHi", "titleEn", "bodyHi", "bodyEn", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles isolated to owner and admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Explicit admin UID list for RBAC checks."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Service categories managed by Admin."
+    },
+    "/service_catalog/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Priced services catalog managed by Admin."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/OfferBanner" },
+      "description": "Announcements, discounts, and coupons."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform fee percentages and support details."
+    },
+    "/partners/{partnerId}": {
+      "schema": { "$ref": "#/entities/PartnerProfile" },
+      "description": "Service partner KYC registration and earnings summary."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer bookings with full PII visible only to owner, assigned partner, or admin."
+    },
+    "/open_jobs/{bookingId}": {
+      "schema": { "$ref": "#/entities/OpenJob" },
+      "description": "Non-PII job request summary enabling partners to accept jobs safely without exposing customer PII before assignment."
+    },
+    "/tc_acceptances/{acceptanceId}": {
+      "schema": { "$ref": "#/entities/TcAcceptance" },
+      "description": "Immutable T&C acceptance audit records for customers and partners."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Payment and commission ledger scoped to customer, partner, and admin; admin may mark cash settlements settled."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationRecord" },
+      "description": "Real-time user notifications for bookings and payments (ready for WhatsApp/SMS integration)."
+    }
+  }
+}
